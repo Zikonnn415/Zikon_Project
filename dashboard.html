@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIKONN Dashboard</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      padding: 25px 60px;
+      background-color: #0a0a0a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 30px;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: rgb(224, 61, 124);
+    }
+
+    .hero {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(to right, #000000bb, #0f0f0faa), url('https://images.unsplash.com/photo-1617731348367-cf15a7631c10?crop=entropy&cs=tinysrgb&fit=crop&h=500&w=1600') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .typing {
+      font-size: 38px;
+      font-weight: bold;
+      color: white;
+      border-right: .15em solid #ff4b91;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(30, end) forwards, blink-caret .75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #ff4b91; }
+    }
+
+    .search-bar {
+      text-align: center;
+      margin: 50px 0 40px;
+      position: relative;
+    }
+
+    .search-bar input {
+      padding: 12px 20px 12px 45px;
+      border-radius: 25px;
+      border: none;
+      width: 300px;
+      font-size: 14px;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: calc(50% - 135px);
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    .dashboard {
+      padding: 60px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #222;
+      border-radius: 15px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(255, 75, 145, 0.5);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card .info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-card .info h4 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: white;
+    }
+
+    .product-card .info p {
+      font-size: 15px;
+      color: #ff4b91;
+    }
+
+    .reviews {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 60px 0;
+    }
+
+    .review {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 25px;
+      width: 300px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(255, 75, 145, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .review:hover {
+      transform: translateY(-6px);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .review-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff4b91;
+    }
+
+    .review-header h4 {
+      font-size: 16px;
+      color: white;
+      margin: 0;
+    }
+
+    .stars {
+      font-size: 14px;
+      color: #ff4b91;
+      margin: 0;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .newsletter {
+      text-align: center;
+      margin: 70px 0;
+    }
+
+    .newsletter input {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      width: 300px;
+      margin-right: 10px;
+    }
+
+    .newsletter button {
+      padding: 10px 20px;
+      border: none;
+      background: #ff4b91;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      color: #ccc;
+      background: #0a0a0a;
+    }
+
+    .social-icons {
+      margin-top: 25px;
+    }
+
+    .social-icons a {
+      margin: 0 12px;
+      color: white;
+      font-size: 24px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #ff4b91;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff4b91;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      z-index: 200;
+    }
+
+    .back-to-top:hover {
+      background: #e03e7e;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>ZIKONN</h1>
+  <nav>
+    <a href="dashboard.html">Home</a>
+    <a href="delivery.html">Delivery</a>
+    <a href="collection.html">Collections</a>
+    <a href="index.html">Logout</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="typing">Unleash Your Virtual Wardrobe</div>
+</div>
+
+<div class="search-bar">
+  <i class="fas fa-search"></i>
+  <input type="text" placeholder="Search collections...">
+</div>
+
+<div class="dashboard">
+
+  <div class="section-title">Featured Collections</div>
+  <div class="products">
+    <div class="product-card"><img src="images/hoddies.png" alt="Dice Hoodie"><div class="info"><h4>Dice Hoodie</h4><p>$59.99</p></div></div>
+    <div class="product-card"><img src="images/jackect.jpg" alt="Urban Bomber"><div class="info"><h4>Urban Bomber</h4><p>$79.99</p></div></div>
+    <div class="product-card"><img src="images/mini tee.jpg" alt="Minimalist Tee"><div class="info"><h4>Minimalist Tee</h4><p>$39.99</p></div></div>
+    <div class="product-card"><img src="images/washed classic.jpg" alt="Neon Joggers"><div class="info"><h4>Neon Joggers</h4><p>$49.99</p></div></div>
+  </div>
+
+  <div class="section-title">New Arrivals</div>
+  <div class="products">
+    <div class="product-card"><img src="images/CREAL TROU.jpg" alt="Creal Trousers"><div class="info"><h4>Creal Trousers</h4><p>$32.99</p></div></div>
+    <div class="product-card"><img src="images/COLDCULTURE.jpg" alt="Cold Culture Hoodie"><div class="info"><h4>Cold Culture Hoodie</h4><p>$69.99</p></div></div>
+  </div>
+
+  <div class="section-title">Customer Reviews</div>
+  <div class="reviews">
+    <div class="review">
+      <div class="review-header">
+        <img src="https://i.pravatar.cc/80?img=12" alt="Alex" class="review-img">
+        <div><h4>Alex Johnson</h4><p class="stars">★★★★★</p></div>
+      </div>
+      <p class="review-text">"Absolutely love the Dice Hoodie! The fabric feels premium and the style is exactly what I wanted."</p>
+    </div>
+    <div class="review">
+      <div class="review-header">
+        <img src="https://i.pravatar.cc/80?img=32" alt="Maya" class="review-img">
+        <div><h4>Maya Star</h4><p class="stars">★★★★☆</p></div>
+      </div>
+      <p class="review-text">"Minimalist Tee fits perfectly! Would recommend sizing up for a slightly loose look."</p>
+    </div>
+    <div class="review">
+      <div class="review-header">
+        <img src="https://i.pravatar.cc/80?img=45" alt="Liam" class="review-img">
+        <div><h4>Liam Carter</h4><p class="stars">★★★★★</p></div>
+      </div>
+      <p class="review-text">"Got the Neon Joggers last week — so comfy and stylish. Definitely ordering more soon!"</p>
+    </div>
+  </div>
+
+  <div class="newsletter">
+    <h3>Join Our Newsletter</h3>
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 ZIKONN Fashion. All Rights Reserved.
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-pinterest"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+  </div>
+</footer>
+
+<div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const btn = document.querySelector('.back-to-top');
+    btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

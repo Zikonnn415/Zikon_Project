@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zikonn - Virtual Fashion</title>
+
+  <!-- Google Font -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background-color: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #ff4b91;
+    }
+
+    .btn {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      margin-left: 20px;
+    }
+
+    .btn:hover {
+      background-color: white;
+      color: black;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 60px 50px;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 80px;
+    }
+
+    .hero-left {
+      flex: 1;
+      padding: 0 40px;
+    }
+
+    .hero-left h2 {
+      font-size: 42px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-left p {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    .hero-left .subline {
+      margin-top: 10px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .hero-left .btn {
+      margin-top: 10px;
+    }
+
+    .hero-right {
+      flex: 1;
+      text-align: right;
+    }
+
+    .hero-right img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+    }
+
+    .circular-text {
+      margin-top: 40px;
+      width: 120px;
+      height: 120px;
+      position: relative;
+      font-size: 10px;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .circular-text span {
+      position: absolute;
+      transform-origin: 60px 60px;
+    }
+
+    .products, .testimonials, .newsletter {
+      padding: 60px;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .product {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 75, 145, 0.4);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .product:hover img {
+      transform: scale(1.1);
+    }
+
+    .product h4 {
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      color: #ff4b91;
+    }
+
+    .testimonials p {
+      font-style: italic;
+      color: #ccc;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 10px;
+      width: 250px;
+      border-radius: 30px;
+      border: none;
+      margin-right: 10px;
+    }
+
+    .newsletter button {
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      background: #ff4b91;
+      color: white;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #ccc;
+      background: #0a0a0a;
+    }
+
+    .social-icons {
+      margin-top: 25px;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      color: white;
+      font-size: 24px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #ff4b91;
+    }
+  </style>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+  <header>
+    <h1>ZIKONN</h1>
+    <nav>
+      <a href="#">About</a>
+      <a href="#">Delivery</a>
+      <a href="collection.html">Collections</a>
+      <a href="index.html"><button class="btn">JOIN NOW →</button></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h2>Elevate Your Style Game<br>With Visual Culture</h2>
+      <p>Virtual fashion crafted with a futuristic touch – redefining boundaries of traditional wear.</p>
+      <p class="subline">Crafted for those who challenge norms and dress with intention.</p>
+      <button class="btn">DISCOVER →</button>
+      <div class="circular-text" id="circleText"></div>
+    </div>
+    <div class="hero-right">
+      <img src="https://i.pinimg.com/736x/ae/ed/09/aeed09279f73b09be460a24ad45e80d8.jpg" alt="Zikonn model" />
+    </div>
+  </section>
+
+  <section class="products" data-aos="fade-up">
+    <h3>Featured Pieces</h3>
+    <div class="product-grid">
+      <div class="product" data-aos="zoom-in" data-aos-delay="100">
+        <img src="images/jackect.jpg" alt="Urban Bomber" />
+        <h4>Urban Bomber</h4>
+        <p>$79.99</p>
+      </div>
+      <div class="product" data-aos="zoom-in" data-aos-delay="200">
+        <img src="images/mini tee.jpg" alt="Minimalist Tee" />
+        <h4>Minimalist Tee</h4>
+        <p>$39.99</p>
+      </div>
+      <div class="product" data-aos="zoom-in" data-aos-delay="300">
+        <img src="images/hoddies.png" alt="Futuristic Hoodie" />
+        <h4>Dice Hoodie</h4>
+        <p>$59.99</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" data-aos="fade-up" data-aos-delay="100">
+    <h3>What They’re Saying</h3>
+    <p>"Zikonn changed the way I dress. It's futuristic, bold, and exactly my vibe!" — @alexwearsAI</p>
+  </section>
+
+  <section class="newsletter" data-aos="fade-up" data-aos-delay="200">
+    <h3>Get 10% Off Your First Order</h3>
+    <form>
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Zikonn Fashion. All Rights Reserved.
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-pinterest"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+    </div>
+  </footer>
+
+  <!-- Circular Text Script -->
+  <script>
+    const text = " EVITAVONNI EHT CULTURE ";
+    const circle = document.getElementById("circleText");
+    const radius = 60;
+
+    for (let i = 0; i < text.length; i++) {
+      const span = document.createElement("span");
+      span.innerText = text[i];
+      const angle = (360 / text.length) * i;
+      span.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(-${angle}deg)`;
+      circle.appendChild(span);
+    }
+  </script>
+
+  <!-- AOS Animation Init -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIKONN - Collections</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px 50px;
+      background-color: #0a0a0a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff4b91;
+    }
+
+    .collections-section {
+      padding: 80px 50px 50px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .collections-section h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .collections-section p {
+      color: #bbb;
+      font-size: 18px;
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-buttons button {
+      background: transparent;
+      border: 2px solid #555;
+      color: #bbb;
+      padding: 8px 20px;
+      font-size: 15px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-buttons button:hover {
+      background: #222;
+      color: #ff4b91;
+      border-color: #ff4b91;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .collection-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .collection-card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff4b91;
+      color: black;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .collection-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .collection-info h3 {
+      font-size: 22px;
+      color: white;
+    }
+
+    .collection-info p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .collection-info small {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .collection-info a {
+      margin-top: 10px;
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid #555;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #bbb;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .collection-info a:hover {
+      border-color: #ff4b91;
+      color: #ff4b91;
+    }
+
+    footer {
+      background: #0a0a0a;
+      color: #777;
+      font-size: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ZIKONN</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="delivery.html">Delivery</a>
+      <a href="collection.html">Collections</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <section class="collections-section">
+    <h2>Discover Our Collections</h2>
+    <p>Explore the best of ZIKONN — from timeless minimalist styles to futuristic designs. Crafted for the next generation.</p>
+
+    <div class="filter-buttons">
+      <button onclick="filterCollection('all')">All</button>
+      <button onclick="filterCollection('streetwear')">Streetwear</button>
+      <button onclick="filterCollection('futuristic')">Futuristic</button>
+      <button onclick="filterCollection('minimalist')">Minimalist</button>
+      <button onclick="filterCollection('summer')">Summer</button>
+    </div>
+
+    <div class="collections-grid" id="collectionsGrid">
+      <div class="collection-card streetwear show">
+        <img src="images/strreet.jpg" alt="Streetwear" />
+        <div class="collection-info">
+          <h3>Streetwear Drop</h3>
+          <p>Unapologetic, bold, and made for the streets. Urban essentials reimagined for 2025.</p>
+          <small>Launch: March 2025</small>
+          <a href="#">View Collection</a>
+        </div>
+      </div>
+
+      <div class="collection-card futuristic show">
+        <img src="images/future.jpg" alt="Futuristic Fits" />
+        <div class="collection-info">
+          <h3>Futuristic Fits</h3>
+          <p>Adaptive clothing inspired by cyberpunk and minimalistic technology wear trends.</p>
+          <small>Launch: January 2025</small>
+          <a href="#">View Collection</a>
+        </div>
+      </div>
+
+      <div class="collection-card minimalist show">
+        <img src="images/tee mini.jpg" alt="Minimalist Edit" />
+        <div class="collection-info">
+          <h3>Minimalist Edit</h3>
+          <p>Pure, simple, and sophisticated. Discover the power of less in every thread.</p>
+          <small>Launch: February 2025</small>
+          <a href="#">View Collection</a>
+        </div>
+      </div>
+
+      <div class="collection-card summer show">
+        <img src="images/sunny.jpg" alt="Summer Vibe" />
+        <div class="collection-info">
+          <h3>Summer Vibe</h3>
+          <p>Breezy, bright, and bold — get ready for a season of unforgettable memories.</p>
+          <small>Launch: April 2025</small>
+          <a href="#">View Collection</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    &copy; 2025 ZIKONN Virtual Fashion. All Rights Reserved.
+  </footer>
+
+  <script>
+    function filterCollection(category) {
+      const cards = document.querySelectorAll('.collection-card');
+
+      cards.forEach(card => {
+        card.style.display = 'none';
+        if (category === 'all' || card.classList.contains(category)) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.classList.add('show');
+          }, 100);
+        } else {
+          card.classList.remove('show');
+        }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      const cards = document.querySelectorAll('.collection-card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('show');
+        }, index * 200);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIKONN - Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 50px;
+      background-color: #0a0a0a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff4b91;
+    }
+
+    .delivery-section {
+      padding: 60px 50px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .delivery-section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #ff4b91;
+    }
+
+    .delivery-info {
+      max-width: 900px;
+      margin-top: 20px;
+      text-align: left;
+      color: #ccc;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .delivery-info h3 {
+      color: #ff4b91;
+      margin-top: 30px;
+      font-size: 24px;
+    }
+
+    .delivery-info ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    .delivery-info ul li {
+      margin-bottom: 8px;
+    }
+
+    .map-container {
+      width: 90%;
+      max-width: 1000px;
+      height: 400px;
+      margin-top: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #222;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: brightness(1.1) contrast(1.1);
+    }
+
+    footer {
+      background: #0a0a0a;
+      color: #ccc;
+      font-size: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ZIKONN</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="delivery.html">Delivery</a>
+      <a href="collection.html">Collections</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <section class="delivery-section">
+    <h2>Delivery & Shipping Information</h2>
+
+    <div class="delivery-info">
+      <h3>Delivery Zones:</h3>
+      <ul>
+        <li>📦 USA: Nationwide coverage</li>
+        <li>📦 Europe: Major cities and capitals</li>
+        <li>📦 Asia: Selected metropolitan areas</li>
+        <li>📦 Australia & New Zealand: Major cities</li>
+      </ul>
+
+      <h3>Estimated Delivery Times:</h3>
+      <ul>
+        <li>Domestic (USA): 3-5 business days</li>
+        <li>International: 5-10 business days</li>
+        <li>Virtual Items: Instant delivery to your ZIKONN account</li>
+      </ul>
+
+      <h3>Shipping Partners:</h3>
+      <ul>
+        <li>FedEx</li>
+        <li>DHL Express</li>
+        <li>UPS</li>
+        <li>Local couriers for last-mile delivery</li>
+      </ul>
+
+      <h3>Tracking Your Order:</h3>
+      <p>Once your order ships, you’ll receive an email with a tracking link. You can monitor your delivery status in real-time!</p>
+    </div>
+
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.3382791370317!2d-122.42067978468387!3d37.77851967975886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064b1a70b8b%3A0x60a1e52317b00203!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1644925701252!5m2!1sen!2sus" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+  </section>
+
+  <footer>
+    &copy; 2025 ZIKONN Virtual Fashion. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
